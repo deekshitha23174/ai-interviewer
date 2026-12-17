@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Interviewer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" data-screen="landing" aria-label="Go to home">
+        <span class="brand-mark"><span></span></span>
+        <span>AI Interviewer</span>
+      </button>
+      <div class="topbar-actions">
+        <span class="privacy"><span class="status-dot"></span> Private session</span>
+        <button id="themeToggle" class="icon-button" aria-label="Toggle theme">◐</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="landing" class="screen active">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow">Practice with purpose</div>
+            <h1>Walk into your next interview <em>ready.</em></h1>
+            <p>Get role-specific questions from your resume, practice in real time, and receive clear, actionable feedback.</p>
+            <button class="primary-button" data-next="candidate">Start interview <span>→</span></button>
+            <div class="trust-row">
+              <span><i>✓</i> Resume-aware</span>
+              <span><i>✓</i> Instant feedback</span>
+              <span><i>✓</i> Private by design</span>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="interview-preview">
+              <div class="preview-top">
+                <div class="avatar"><span>AI</span><b></b></div>
+                <div><small>Mock interview</small><strong>Python Developer</strong></div>
+                <span class="live-pill">LIVE</span>
+              </div>
+              <div class="wave">
+                <span style="height:16px"></span><span style="height:28px"></span><span style="height:20px"></span><span style="height:38px"></span><span style="height:24px"></span><span style="height:44px"></span><span style="height:30px"></span><span style="height:20px"></span><span style="height:34px"></span><span style="height:18px"></span>
+              </div>
+              <div class="question-preview">
+                <small>QUESTION 3 OF 5</small>
+                <p>Describe a project where you used Python to solve a real-world problem.</p>
+              </div>
+              <div class="preview-answer">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mode-grid">
+          <article><span class="mode-icon">Aa</span><div><h3>Text interview</h3><p>Answer at your own pace</p></div></article>
+          <article><span class="mode-icon video-icon">◉</span><div><h3>Video interview</h3><p>Practice face-to-face</p></div></article>
+          <article><span class="mode-icon report-icon">▥</span><div><h3>Detailed report</h3><p>Know exactly what to improve</p></div></article>
+        </div>
+      </section>
+
+      <section id="candidate" class="screen">
+        <div class="flow-layout">
+          <aside class="step-panel">
+            <div class="step active"><span>1</span><div><b>Your details</b><small>Name and target role</small></div></div>
+            <div class="step"><span>2</span><div><b>Resume</b><small>Upload and review</small></div></div>
+            <div class="step"><span>3</span><div><b>Interview setup</b><small>Mode and difficulty</small></div></div>
+            <div class="step"><span>4</span><div><b>Practice</b><small>Answer and improve</small></div></div>
+          </aside>
+          <div class="form-panel">
+            <div class="eyebrow">Step 1 of 4</div>
+            <h2>Tell us about yourself</h2>
+            <p class="subtitle">We’ll tailor every question to your goals.</p>
+            <form id="candidateForm" novalidate>
+              <label>Full name<input id="candidateName" name="name" placeholder="e.g. Ananya Sharma" autocomplete="name"></label>
+              <label>Target job role<input id="targetRole" name="role" placeholder="e.g. Python Developer"></label>
+              <p id="candidateError" class="form-error" role="alert"></p>
+              <button class="primary-button wide" type="submit">Continue <span>→</span></button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="resume" class="screen">
+        <div class="flow-layout">
+          <aside class="step-panel">
+            <div class="step done"><span>✓</span><div><b>Your details</b><small>Complete</small></div></div>
+            <div class="step active"><span>2</span><div><b>Resume</b><small>Upload and review</small></div></div>
+            <div class="step"><span>3</span><div><b>Interview setup</b><small>Mode and difficulty</small></div></div>
+            <div class="step"><span>4</span><div><b>Practice</b><small>Answer and improve</small></div></div>
+          </aside>
+          <div class="form-panel">
+            <div class="eyebrow">Step 2 of 4</div>
+            <h2>Upload your resume</h2>
+            <p class="subtitle">We’ll extract the details that make your questions relevant.</p>
+            <div id="dropZone" class="drop-zone">
+              <input id="resumeFile" type="file" accept=".pdf,application/pdf">
+              <span class="upload-icon">↑</span>
+              <strong>Drop your PDF here</strong>
+              <span>or <b>browse files</b></span>
+              <small>PDF only · Maximum 5 MB</small>
+            </div>
+            <div id="uploadProgress" class="progress-card hidden"><span class="spinner"></span><div><strong>Analyzing your resume…</strong><small>Extracting skills, projects, and experience</small></div></div>
+            <p id="resumeError" class="form-error" role="alert"></p>
+            <div id="profileReview" class="profile-review hidden"></div>
+            <button id="continueSetup" class="primary-button wide hidden">Continue to setup <span>→</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="setup" class="screen">
+        <div class="flow-layout">
+          <aside class="step-panel">
+            <div class="step done"><span>✓</span><div><b>Your details</b><small>Complete</small></div></div>
+            <div class="step done"><span>✓</span><div><b>Resume</b><small>Complete</small></div></div>
+            <div class="step active"><span>3</span><div><b>Interview setup</b><small>Mode and difficulty</small></div></div>
+            <div class="step"><span>4</span><div><b>Practice</b><small>Answer and improve</small></div></div>
+          </aside>
+          <div class="form-panel">
+            <div class="eyebrow">Step 3 of 4</div>
+            <h2>Choose your interview</h2>
+            <p class="subtitle">Set the format that feels right for you.</p>
+            <div class="choice-grid">
+              <button class="choice-card selected" data-mode="text"><span class="choice-icon">Aa</span><b>Text interview</b><small>Answer with the keyboard</small></button>
+              <button class="choice-card" data-mode="video"><span class="choice-icon">◉</span><b>Video interview</b><small>Use avatar and voice</small></button>
+            </div>
+            <label class="select-label">Difficulty
+              <select id="difficulty"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select>
+            </label>
+            <div class="session-info"><span>5 questions</span><span>Up to 1 follow-up each</span><span>15 min suggested</span></div>
+            <button id="startInterview" class="primary-button wide">Start interview <span>→</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="interview" class="screen">
+        <div class="interview-layout">
+          <div class="room-header">
+            <div><span class="eyebrow">Live practice</span><h2 id="roomRole">Interview</h2></div>
+            <button id="endInterview" class="secondary-button">End interview</button>
+          </div>
+          <div class="room-grid">
+            <div class="question-card">
+              <div class="progress-label"><span id="progressText">Question 1 of 5</span><div class="progress-track"><i id="progressBar"></i></div></div>
+              <div class="category-pill" id="questionCategory">Introduction</div>
+              <h3 id="questionText">Preparing your question…</h3>
+              <form id="answerForm">
+                <label for="answerText">Your answer</label>
+                <textarea id="answerText" rows="8" placeholder="Type your answer here…"></textarea>
+                <div class="answer-footer"><span id="wordCount">0 words</span><button id="submitAnswer" class="primary-button" type="submit">Submit answer <span>→</span></button></div>
+              </form>
+            </div>
+            <aside id="avatarPanel" class="avatar-panel">
+              <div class="avatar-stage">
+                <div class="avatar-orb"><span>AI</span></div>
+                <div class="avatar-status"><span class="status-dot"></span><b id="avatarStatus">Text mode</b></div>
+              </div>
+              <button id="switchText" class="secondary-button hidden">Switch to text mode</button>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="loading" class="screen">
+        <div class="center-state"><span class="spinner large"></span><h2>Evaluating your interview</h2><p>We’re scoring your answers and building actionable feedback.</p></div>
+      </section>
+
+      <section id="results" class="screen">
+        <div class="results-wrap">
+          <div class="results-header">
+            <div><span class="eyebrow">Interview report</span><h2 id="resultTitle">Your performance</h2><p id="resultMeta"></p></div>
+            <button id="retake" class="secondary-button">Start another interview</button>
+          </div>
+          <div class="score-grid">
+            <article class="overall-card"><span>Overall score</span><div class="score-ring"><strong id="overallScore">0</strong><small>/100</small></div><p id="scoreBand">Practice guidance</p></article>
+            <article class="category-card"><div class="card-title"><h3>Category scores</h3><small>Out of 100</small></div><div id="categoryScores"></div></article>
+          </div>
+          <div class="insight-grid">
+            <article><h3><span class="strength-icon">↗</span> Strengths</h3><ul id="strengths"></ul></article>
+            <article><h3><span class="improve-icon">↘</span> Areas to improve</h3><ul id="improvements"></ul></article>
+          </div>
+          <article class="feedback-card"><div class="card-title"><h3>Question-by-question feedback</h3></div><div id="questionFeedback"></div></article>
+          <article class="recommendation-card"><h3>Recommended practice topics</h3><ul id="recommendations"></ul></article>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/scripts/app.js"></script>
+</body>
+</html>

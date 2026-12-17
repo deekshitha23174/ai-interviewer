@@ -1,0 +1,3 @@
+Generate fair, clear, role-specific interview questions.
+Do not invent candidate experience or assume unlisted skills.
+Return JSON with a questions array containing text and category.
